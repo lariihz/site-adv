@@ -3,73 +3,76 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Advocacia Larissa Evelyn</title>
+    <title>Advocacia Lislie Desirre Marques</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
+        /* --- Variáveis de Cores --- */
         :root {
-            --cor-fundo-principal: #121212;
-            --cor-fundo-secundario: #1e1e1e;
-            --cor-texto-claro: #e0e0e0;
-            --cor-texto-principal: #ffffff;
+            --cor-fundo: #0c0c0c;
+            --cor-fundo-card: #181818;
+            --cor-texto-principal: #f0f0f0;
             --cor-texto-suave: #a0a0a0;
-            --cor-destaque-vermelho: #e53935;
-            --cor-borda-suave: rgba(255, 255, 255, 0.1);
+            --cor-destaque: #e0b0ff; /* Um toque de roxo suave */
+            --cor-borda: rgba(255, 255, 255, 0.08);
         }
 
+        /* --- Reset e Tipografia --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Poppins', sans-serif;
             text-decoration: none;
             color: inherit;
         }
 
         body {
-            background: var(--cor-fundo-principal);
-            color: var(--cor-texto-claro);
-            line-height: 1.7;
-            font-size: 1rem;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-principal);
+            line-height: 1.8;
             -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 960px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 32px;
         }
-        
+
+        /* --- Cabeçalho --- */
         header {
-            background-color: var(--cor-fundo-principal);
-            padding: 16px 0;
+            background-color: var(--cor-fundo);
+            padding: 20px 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid var(--cor-borda-suave);
+            border-bottom: 1px solid var(--cor-borda);
         }
 
-        header .logo {
-            font-size: 1.4rem;
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
             font-weight: 700;
-            letter-spacing: 1px;
-            color: var(--cor-texto-principal);
+            letter-spacing: 2px;
         }
 
         header nav ul {
             list-style: none;
             display: flex;
-            gap: 32px;
+            gap: 40px;
         }
 
         header nav ul li a {
-            font-weight: 500;
+            font-weight: 400;
             position: relative;
             transition: color 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.95rem;
         }
 
         header nav ul li a::after {
@@ -79,67 +82,66 @@
             left: 0;
             width: 0;
             height: 2px;
-            background-color: var(--cor-destaque-vermelho);
-            transition: width 0.3s ease;
+            background-color: var(--cor-destaque);
+            transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         header nav ul li a:hover {
-            color: var(--cor-destaque-vermelho);
+            color: var(--cor-destaque);
         }
         
         header nav ul li a:hover::after {
             width: 100%;
         }
-        
+
+        /* --- Seção Principal (Hero) --- */
         #home {
-            min-height: 80vh;
+            min-height: 90vh;
             display: flex;
             align-items: center;
             text-align: center;
-            background: var(--cor-fundo-secundario);
-            border-bottom: 1px solid var(--cor-borda-suave);
+            padding: 120px 0;
         }
 
-        #home .container {
-            padding-top: 64px;
-            padding-bottom: 64px;
-        }
-
-        #home h2 {
-            font-size: 3.5rem;
-            margin-bottom: 16px;
+        #home .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
             font-weight: 700;
-            line-height: 1.2;
-            color: var(--cor-destaque-vermelho);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--cor-destaque);
         }
 
         #home p {
-            font-size: 1.3rem;
-            font-weight: 400;
+            font-size: 1.5rem;
+            font-weight: 300;
             color: var(--cor-texto-suave);
-            max-width: 600px;
+            max-width: 800px;
             margin: 0 auto;
         }
-
+        
         .cta-button {
             display: inline-block;
-            margin-top: 32px;
-            padding: 12px 32px;
-            background-color: var(--cor-destaque-vermelho);
-            color: var(--cor-texto-principal);
+            margin-top: 50px;
+            padding: 15px 40px;
+            background-color: var(--cor-destaque);
+            color: var(--cor-fundo);
             font-weight: 600;
             border-radius: 5px;
-            transition: background-color 0.3s ease, transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         .cta-button:hover {
-            background-color: #c0392b;
-            transform: translateY(-3px);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(224, 176, 255, 0.25);
         }
 
+        /* --- Seções de Conteúdo --- */
         section {
-            padding: 96px 0;
-            border-bottom: 1px solid var(--cor-borda-suave);
+            padding: 120px 0;
+            border-bottom: 1px solid var(--cor-borda);
         }
         
         section:last-of-type {
@@ -147,163 +149,182 @@
         }
 
         h2 {
-            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
             font-weight: 700;
             color: var(--cor-texto-principal);
-            margin-bottom: 48px;
+            margin-bottom: 60px;
             text-align: center;
         }
         
         h3 {
-            font-size: 1.5rem;
             font-weight: 600;
-            margin-bottom: 16px;
-            color: var(--cor-texto-principal);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
         }
 
         p {
             color: var(--cor-texto-suave);
         }
-
-        #areas ul {
-            list-style: none;
+        
+        /* --- Áreas de Atuação (Layout de Cards/Quadros) --- */
+        #areas .grid-areas {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
         }
 
-        #areas ul li {
-            background-color: var(--cor-fundo-secundario);
-            padding: 32px;
-            border-radius: 8px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 1px solid var(--cor-borda-suave);
-        }
-
-        #areas ul li:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        #areas ul li h3 {
-            margin-bottom: 8px;
-            color: var(--cor-destaque-vermelho);
+        .card {
+            background-color: var(--cor-fundo-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--cor-borda);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
         }
         
-        #areas ul li p {
-            font-size: 0.9rem;
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card .icone {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            stroke: var(--cor-destaque);
+            stroke-width: 1.5;
+            flex-shrink: 0;
+        }
+        
+        .card h3 {
+            color: var(--cor-destaque);
+            font-family: 'Playfair Display', serif;
+            text-align: left;
+            margin-bottom: 10px;
         }
 
-        #sobre .conteudo-sobre {
+        .card p {
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Seção Sobre (Com Foto e Descrição) --- */
+        #sobre .layout-sobre {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 48px;
+            gap: 80px;
             align-items: center;
         }
-
-        #sobre .conteudo-sobre .texto {
-            text-align: left;
-        }
-
-        #sobre .conteudo-sobre p {
-            font-style: italic;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-        #sobre .conteudo-sobre img {
+        
+        .imagem-perfil {
             width: 100%;
-            height: auto;
-            border-radius: 8px;
-            object-fit: cover;
-            max-height: 400px;
+            padding-top: 120%; /* Proporção de imagem retrato */
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: transform 0.5s ease;
+            background-color: var(--cor-fundo-card);
+        }
+        
+        .imagem-perfil:hover {
+            transform: scale(1.03);
         }
 
-        #contato .info-contato {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
+        .imagem-perfil img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        .texto-sobre h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Contato --- */
+        #contato .layout-contato {
             text-align: center;
         }
         
-        #contato .info-contato p {
+        .contato-info p {
+            margin-bottom: 15px;
             font-size: 1.1rem;
-            font-weight: 500;
         }
-        
+
         .social-links {
+            margin-top: 40px;
             display: flex;
             justify-content: center;
             gap: 24px;
-            margin-top: 24px;
         }
 
         .social-links a {
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px 20px;
+            background-color: var(--cor-fundo-card);
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
         }
         
         .social-links a:hover {
-            color: var(--cor-destaque-vermelho);
+            background-color: var(--cor-destaque);
+            color: var(--cor-fundo);
+            transform: translateY(-3px);
         }
 
-        .whatsapp-float {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 60px;
-            height: 60px;
-            background-color: #25d366;
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            font-size: 30px;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-        }
-
+        /* --- Rodapé --- */
         footer {
-            background-color: var(--cor-fundo-principal);
+            background-color: var(--cor-fundo);
             text-align: center;
-            padding: 24px 0;
+            padding: 30px 0;
             font-size: 0.9rem;
             color: var(--cor-texto-suave);
+            border-top: 1px solid var(--cor-borda);
         }
 
+        /* --- Responsividade --- */
         @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
             header {
                 flex-direction: column;
-                gap: 16px;
+                gap: 20px;
             }
             header nav ul {
-                gap: 16px;
+                gap: 25px;
             }
-            #home h2 {
-                font-size: 2.5rem;
+            #home .main-title {
+                font-size: 3rem;
             }
             #home p {
-                font-size: 1.1rem;
+                font-size: 1.2rem;
             }
             h2 {
-                font-size: 2rem;
+                font-size: 2.5rem;
             }
             section {
-                padding: 64px 0;
+                padding: 80px 0;
             }
-            #areas ul {
+            #areas .grid-areas {
                 grid-template-columns: 1fr;
             }
-            #sobre .conteudo-sobre {
+            #sobre .layout-sobre {
                 grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .imagem-perfil {
+                order: -1;
+                padding-top: 100%;
+            }
+            .texto-sobre {
+                text-align: center;
             }
         }
     </style>
@@ -312,11 +333,11 @@
 
     <header>
         <div class="container">
-            <h1 class="logo">Advocacia Larissa Evelyn</h1>
+            <h1 class="logo">LD Advocacia</h1>
             <nav>
                 <ul>
                     <li><a href="#home">Home</a></li>
-                    <li><a href="#areas">Áreas de Atuação</a></li>
+                    <li><a href="#areas">Áreas</a></li>
                     <li><a href="#sobre">Sobre</a></li>
                     <li><a href="#contato">Contato</a></li>
                 </ul>
@@ -326,49 +347,57 @@
 
     <section id="home">
         <div class="container">
-            <h2>Advocacia de Alta Performance</h2>
+            <h2 class="main-title">Lislie Desirre Marques</h2>
             <p>
-                Comprometidos com a defesa dos seus direitos e a busca incessante por soluções jurídicas inovadoras e eficazes.
+                Sua parceira jurídica na busca por soluções elegantes e assertivas.
+                Compromisso, ética e excelência para defender seus interesses.
             </p>
-            <a href="#contato" class="cta-button">Fale Conosco</a>
+            <a href="#contato" class="cta-button">Entre em Contato</a>
         </div>
     </section>
 
     <section id="areas">
         <div class="container">
             <h2>Áreas de Atuação</h2>
-            <ul>
-                <li>
-                    <h3>Direito Trabalhista</h3>
-                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
-                </li>
-                <li>
-                    <h3>Direito Civil</h3>
-                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
-                </li>
-                <li>
-                    <h3>Direito Penal</h3>
-                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
-                </li>
-                <li>
+            <div class="grid-areas">
+                <div class="card">
+                    <svg class="icone" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-6.75h9m-9 3h9m-9 3h9m-9 3H12a2.25 2.25 0 002.25-2.25V13.5a2.25 2.25 0 00-2.25-2.25H7.5M19.5 7.5v12a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V7.5m15 0h-15a2.25 2.25 0 01-2.25-2.25V5.25a2.25 2.25 0 012.25-2.25h15a2.25 2.25 0 012.25 2.25V5.25a2.25 2.25 0 01-2.25 2.25z" />
+                    </svg>
                     <h3>Direito Empresarial</h3>
-                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
-                </li>
-            </ul>
+                    <p>Assessoria completa para o crescimento e a proteção do seu negócio, de contratos a questões societárias.</p>
+                </div>
+                <div class="card">
+                    <svg class="icone" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 7.756a4.5 4.5 0 10-6.109 0M18.75 16.5h-1.5m0-1.5h-1.5m0-1.5h-1.5m0-1.5h-1.5m-3 6h-1.5m0-1.5h-1.5m0-1.5h-1.5m0-1.5h-1.5m-3 6h-1.5m0-1.5h-1.5m0-1.5h-1.5m0-1.5h-1.5M18.75 12h-15m-1.5-4.5h15a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H3.75a2.25 2.25 0 01-2.25-2.25v-8.25a2.25 2.25 0 012.25-2.25z" />
+                    </svg>
+                    <h3>Direito Cívil</h3>
+                    <p>Atuação em litígios, responsabilidade civil e direitos do consumidor, garantindo a defesa dos seus direitos.</p>
+                </div>
+                <div class="card">
+                    <svg class="icone" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.933 0-3.694 1.104-4.364 2.709-.75-1.503-2.508-2.709-4.364-2.709C5.099 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                    <h3>Direito de Família</h3>
+                    <p>Mediação e representação em divórcios, guarda de filhos e sucessões, com foco em soluções humanizadas.</p>
+                </div>
+            </div>
         </div>
     </section>
 
     <section id="sobre">
         <div class="container">
-            <h2>Minha História</h2>
-            <div class="conteudo-sobre">
-                <div class="texto">
+            <h2>Sobre Lislie Desirre</h2>
+            <div class="layout-sobre">
+                <div class="texto-sobre">
+                    <h3>Lislie Desirre Marques</h3>
                     <p>
-                        Desde cedo, minha motivação sempre foi a busca pela justiça e a defesa daqueles que precisam de voz. Acredito que o Direito é uma ferramenta poderosa para transformar vidas e garantir os direitos fundamentais de cada pessoa. Com ética, dedicação e compromisso, atuo para proteger interesses e promover soluções eficazes para meus clientes.
+                        Com uma carreira dedicada à justiça e à ética, Lislie Desirre Marques se destaca pela sua abordagem moderna e focada em resultados. 
+                        Acredito que a advocacia deve ser uma ferramenta de transformação, oferecendo clareza e segurança em momentos decisivos. Minha missão é simplificar questões complexas, criando estratégias jurídicas personalizadas para cada cliente.
                     </p>
                 </div>
-                <div class="imagem">
-                    <img src="https://via.placeholder.com/400x500" alt="Foto de Larissa Evelyn">
+                <div class="imagem-perfil">
+                    <img src="https://via.placeholder.com/400x500" alt="Foto de Lislie Desirre Marques">
                 </div>
             </div>
         </div>
@@ -377,27 +406,23 @@
     <section id="contato">
         <div class="container">
             <h2>Contato</h2>
-            <div class="info-contato">
-                <p>Email: contato@larissaevelynadv.com.br</p>
-                <p>Telefone: (00) 1234-5678</p>
-                <p>Endereço: Rua Exemplo, 123 - Sua Cidade</p>
+            <div class="layout-contato">
+                <p>Pronta para discutir seu caso com a atenção e a excelência que ele merece.</p>
+                <div class="contato-info">
+                    <p>Email: contato@ldadvocacia.com.br</p>
+                    <p>Telefone: (00) 1234-5678</p>
+                    <p>Endereço: Rua Exemplo, 123 - Sua Cidade</p>
+                </div>
                 <div class="social-links">
-                    <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
-                    <a href="https://www.instagram.com" target="_blank">Instagram</a>
+                    <a href="https://www.instagram.com/lisliedesiree.adv?igsh=OHJuY2I4anVic2Q0" target="_blank">Instagram</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <a href="https://wa.me/[numero-com-ddi]" class="whatsapp-float" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.534.068 7.923c0 1.354.385 2.633 1.104 3.793L.022 16l4.137-1.077a7.861 7.861 0 0 0 3.834.99c4.368 0 7.927-3.535 7.927-7.923 0-2.02-.74-3.894-2.062-5.353zm-3.615 6.438c-.198-.099-1.171-.578-1.352-.644-.18-.066-.312-.099-.44-.099-.127 0-.256.033-.377.165-.12.132-.464.664-.567.786-.104.122-.207.132-.387.033-.18-.099-.76-.28-.905-.443-.146-.164-.28-.39-.42-.589-.139-.2-.016-.299.117-.432.12-.132.268-.312.398-.464.13-.153.174-.265.234-.397.06-.132.03-.248-.003-.397-.03-.15-.316-.76-.432-.93-.117-.17-.234-.148-.312-.148-.077 0-.166-.011-.256-.011-.09 0-.236.033-.357.198-.12.164-.457.443-.59.59-.133.147-.202.265-.302.397-.1.132-.198.309-.133.473.064.164.386.99.882 1.547.497.556.924.786 1.104.885.18.099.309.099.429.066.12-.033.771-.299.988-.397.218-.099.362-.164.414-.247.052-.083.18-.544.12-.643z"/>
-        </svg>
-    </a>
-
     <footer>
         <div class="container">
-            <p>© 2025 Advocacia Larissa Evelyn. Todos os direitos reservados.</p>
+            <p>© 2025 LD Advocacia. Todos os direitos reservados.</p>
         </div>
     </footer>
 
