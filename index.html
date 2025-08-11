@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advocacia Larissa Evelyn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-fundo-principal: #121212;
+            --cor-fundo-secundario: #1e1e1e;
+            --cor-texto-claro: #e0e0e0;
+            --cor-texto-principal: #ffffff;
+            --cor-texto-suave: #a0a0a0;
+            --cor-destaque-vermelho: #e53935;
+            --cor-borda-suave: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        body {
+            background: var(--cor-fundo-principal);
+            color: var(--cor-texto-claro);
+            line-height: 1.7;
+            font-size: 1rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        header {
+            background-color: var(--cor-fundo-principal);
+            padding: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--cor-borda-suave);
+        }
+
+        header .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--cor-texto-principal);
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        header nav ul li a {
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--cor-destaque-vermelho);
+            transition: width 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: var(--cor-destaque-vermelho);
+        }
+        
+        header nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        #home {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: var(--cor-fundo-secundario);
+            border-bottom: 1px solid var(--cor-borda-suave);
+        }
+
+        #home .container {
+            padding-top: 64px;
+            padding-bottom: 64px;
+        }
+
+        #home h2 {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--cor-destaque-vermelho);
+        }
+
+        #home p {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--cor-texto-suave);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 12px 32px;
+            background-color: var(--cor-destaque-vermelho);
+            color: var(--cor-texto-principal);
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 96px 0;
+            border-bottom: 1px solid var(--cor-borda-suave);
+        }
+        
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cor-texto-principal);
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--cor-texto-principal);
+        }
+
+        p {
+            color: var(--cor-texto-suave);
+        }
+
+        #areas ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+        }
+
+        #areas ul li {
+            background-color: var(--cor-fundo-secundario);
+            padding: 32px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--cor-borda-suave);
+        }
+
+        #areas ul li:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        #areas ul li h3 {
+            margin-bottom: 8px;
+            color: var(--cor-destaque-vermelho);
+        }
+        
+        #areas ul li p {
+            font-size: 0.9rem;
+        }
+
+        #sobre .conteudo-sobre {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        #sobre .conteudo-sobre .texto {
+            text-align: left;
+        }
+
+        #sobre .conteudo-sobre p {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        #sobre .conteudo-sobre img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+            max-height: 400px;
+        }
+
+        #contato .info-contato {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            text-align: center;
+        }
+        
+        #contato .info-contato p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .social-links a {
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--cor-destaque-vermelho);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: var(--cor-fundo-principal);
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.9rem;
+            color: var(--cor-texto-suave);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+            header nav ul {
+                gap: 16px;
+            }
+            #home h2 {
+                font-size: 2.5rem;
+            }
+            #home p {
+                font-size: 1.1rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 64px 0;
+            }
+            #areas ul {
+                grid-template-columns: 1fr;
+            }
+            #sobre .conteudo-sobre {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">Advocacia Larissa Evelyn</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#areas">Áreas de Atuação</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container">
+            <h2>Advocacia de Alta Performance</h2>
+            <p>
+                Comprometidos com a defesa dos seus direitos e a busca incessante por soluções jurídicas inovadoras e eficazes.
+            </p>
+            <a href="#contato" class="cta-button">Fale Conosco</a>
+        </div>
+    </section>
+
+    <section id="areas">
+        <div class="container">
+            <h2>Áreas de Atuação</h2>
+            <ul>
+                <li>
+                    <h3>Direito Trabalhista</h3>
+                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
+                </li>
+                <li>
+                    <h3>Direito Civil</h3>
+                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
+                </li>
+                <li>
+                    <h3>Direito Penal</h3>
+                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
+                </li>
+                <li>
+                    <h3>Direito Empresarial</h3>
+                    <p>[Breve descrição sobre a área e os serviços oferecidos.]</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container">
+            <h2>Minha História</h2>
+            <div class="conteudo-sobre">
+                <div class="texto">
+                    <p>
+                        Desde cedo, minha motivação sempre foi a busca pela justiça e a defesa daqueles que precisam de voz. Acredito que o Direito é uma ferramenta poderosa para transformar vidas e garantir os direitos fundamentais de cada pessoa. Com ética, dedicação e compromisso, atuo para proteger interesses e promover soluções eficazes para meus clientes.
+                    </p>
+                </div>
+                <div class="imagem">
+                    <img src="https://via.placeholder.com/400x500" alt="Foto de Larissa Evelyn">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="container">
+            <h2>Contato</h2>
+            <div class="info-contato">
+                <p>Email: contato@larissaevelynadv.com.br</p>
+                <p>Telefone: (00) 1234-5678</p>
+                <p>Endereço: Rua Exemplo, 123 - Sua Cidade</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+                    <a href="https://www.instagram.com" target="_blank">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/[numero-com-ddi]" class="whatsapp-float" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.534.068 7.923c0 1.354.385 2.633 1.104 3.793L.022 16l4.137-1.077a7.861 7.861 0 0 0 3.834.99c4.368 0 7.927-3.535 7.927-7.923 0-2.02-.74-3.894-2.062-5.353zm-3.615 6.438c-.198-.099-1.171-.578-1.352-.644-.18-.066-.312-.099-.44-.099-.127 0-.256.033-.377.165-.12.132-.464.664-.567.786-.104.122-.207.132-.387.033-.18-.099-.76-.28-.905-.443-.146-.164-.28-.39-.42-.589-.139-.2-.016-.299.117-.432.12-.132.268-.312.398-.464.13-.153.174-.265.234-.397.06-.132.03-.248-.003-.397-.03-.15-.316-.76-.432-.93-.117-.17-.234-.148-.312-.148-.077 0-.166-.011-.256-.011-.09 0-.236.033-.357.198-.12.164-.457.443-.59.59-.133.147-.202.265-.302.397-.1.132-.198.309-.133.473.064.164.386.99.882 1.547.497.556.924.786 1.104.885.18.099.309.099.429.066.12-.033.771-.299.988-.397.218-.099.362-.164.414-.247.052-.083.18-.544.12-.643z"/>
+        </svg>
+    </a>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Advocacia Larissa Evelyn. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
